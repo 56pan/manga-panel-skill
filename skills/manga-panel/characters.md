@@ -21,8 +21,11 @@ manga-panel スキルが毎回ここを読む。設定文は一字一句その�
 - 呼び名：
 - 設定文：
   `a man in his late twenties with short messy black hair, dark gray eyes, a lean build, wearing a dark suit, a white shirt, and a dark tie`
-- 参照画像（顔アップ・正面）：`refs/a_face.png`
-- 参照画像（全身）：`refs/a_full.png`
+- 参照画像（R1 顔・正面）：`/home/hatch/anima/refs/a_face.png`（未作成）
+  - シード：
+- 参照画像（R2 全身・正面）：`/home/hatch/anima/refs/a_full.png`（未作成）
+  - シード：
+- SnapRefの強さ：1（既定。キャラシートで決めたら書き換える）
 - 身長の基準：キャラBより頭ひとつ高い
 - 衣装：
   - シーン1：`a dark suit, a white shirt, and a dark tie`
@@ -33,8 +36,11 @@ manga-panel スキルが毎回ここを読む。設定文は一字一句その�
 - 呼び名：
 - 設定文：
   `a woman in her late twenties with long straight black hair, dark brown eyes, glasses, a slim build, wearing a light gray blazer, a white blouse, and a dark pencil skirt`
-- 参照画像（顔アップ・正面）：`refs/b_face.png`
-- 参照画像（全身）：`refs/b_full.png`
+- 参照画像（R1 顔・正面）：`/home/hatch/anima/refs/b_face.png`（未作成）
+  - シード：
+- 参照画像（R2 全身・正面）：`/home/hatch/anima/refs/b_full.png`（未作成）
+  - シード：
+- SnapRefの強さ：1（既定。キャラシートで決めたら書き換える）
 - 身長の基準：キャラAより頭ひとつ低い
 - 衣装：
   - シーン1：`a light gray blazer, a white blouse, and a dark pencil skirt`
@@ -42,13 +48,11 @@ manga-panel スキルが毎回ここを読む。設定文は一字一句その�
 
 ---
 
-## 参照画像（キャラシート）の作り方
+## 参照画像（キャラシート）
 
-- 白背景、1人だけ、無表情〜軽い笑顔
-- 顔アップ用：上半身、正面
-- 全身用：立ち姿、足先まで入れる
-- キャラが小さく写った画像や、背景がごちゃついた画像は使わない
-- 加工しない（切り抜き・リサイズ・レタッチをしない）
+- 作り方は `character-sheet.md` に従う。
+- 画像ができたら、上の「（未作成）」を消し、シードと強さを書く。
+- 加工しない（切り抜き・リサイズ・レタッチをしない）。
 
 ## 識別のための設計メモ
 
