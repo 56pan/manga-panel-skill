@@ -32,12 +32,22 @@ description: anima-cpu（Anima + SnapRef）でモノクロ漫画を作るため�
 
 必ずこの順番で書く。省略しない。
 
-1. 品質タグ：`masterpiece, best quality, score_7,` ＋レーティングタグ
-2. 画風タグ：`anime illustration, clean lineart, manga style, monochrome, greyscale, screentone,`
-3. 人数・場所・時間・カメラのタグ
-4. カメラ位置と背景の文
-5. キャラごとの紹介文（1人1文。位置、設定文、向き）
-6. そのコマで起きていること
+1. 固定ブロック：`masterpiece, best quality, score_7, <レーティング>, monochrome, greyscale, screentone, lineart,`
+2. 人数・距離・角度・場所・時間・動作のタグ
+3. カメラ位置と背景の文
+4. キャラごとの紹介文（1人1文。位置、設定文、向き）
+5. そのコマで起きていること
+
+### タグの決まり（重要）
+
+- タグ欄に書いてよいのは、同じフォルダの `tags.md` にある語だけ。一覧にない内容はタグにせず文章で書く。タグを自作しない。
+- 固定ブロックは一字一句そのまま貼る。順番も語も変えない。
+- レーティングは `safe` / `sensitive` / `nsfw` / `explicit` の4つだけ。`general` は使わない。どれにするかは `characters.md` の「作品設定」に従う。
+- 距離のタグは1つだけ。`wide shot` と `full body` のように2つ並べない。
+- 1人だけのコマには `solo` を入れる。
+- 横からの構図には `from side, profile` を入れる。カメラの文だけに頼らない。
+- タグ欄と文章が矛盾しないようにする（例：文章で横からと書いたら、タグにも `from side` を入れる）。
+- 生成の前に、タグ欄の語を1つずつ `tags.md` と照合する。一覧にない語があれば、文章に移すか削る。
 
 書式の決まり：
 - タグは小文字、スペース区切り（`score_7` だけ例外）。
@@ -51,7 +61,7 @@ description: anima-cpu（Anima + SnapRef）でモノクロ漫画を作るため�
 
 | 避けたいこと | ポジティブ側の書き方 |
 |---|---|
-| 写実的になる | 画風タグを入れる |
+| 写実的になる | 固定ブロックの画風タグを省かない |
 | 奥行きの強い構図 | `flat side view` ＋ `The sidewalk runs horizontally across the frame.` |
 | 2人が離れる | `no gap between them` |
 | 視線が合う | `They do not notice each other.` |
@@ -59,7 +69,7 @@ description: anima-cpu（Anima + SnapRef）でモノクロ漫画を作るため�
 ### テンプレート
 
 ```
-masterpiece, best quality, score_7, <rating>, anime illustration, clean lineart, manga style, monochrome, greyscale, screentone, <人数タグ>, <場所>, <時間>, <カメラタグ>.
+masterpiece, best quality, score_7, <レーティング>, monochrome, greyscale, screentone, lineart, <人数>, <距離>, <角度>, <場所>, <時間>, <動作>.
 <カメラ位置の文>. <背景に見えるものの文>.
 <位置A>, <キャラAの設定文>, <向きと動作>.
 <位置B>, <キャラBの設定文>, <向きと動作>.
@@ -101,7 +111,8 @@ masterpiece, best quality, score_7, <rating>, anime illustration, clean lineart,
 4. 清書：大きい絵が必要なコマだけ、選ばれたシードで大きいサイズにする。
    - v1.5以降：`--fast` を使い、仕上がりサイズは `-W` と `-H` で指定する。`--hires` とは併用しない。
    - 大きいサイズにすると同じシードでも構図が変わることがある。変わったら報告する。
-5. 時間がかかる処理は、始める前に所要時間の目安を伝える（コマ絵1枚でおよそ2分、混雑時はそれ以上）。
+5. 指示が通らないとき：下書きは4ステップで速さを優先しているが、Anima Turbo の推奨は8〜12ステップ。同じシードで8ステップにして再生成し、改善するか確かめる。
+6. 時間がかかる処理は、始める前に所要時間の目安を伝える（コマ絵1枚でおよそ2分、8ステップや混雑時はそれ以上）。
 
 ## 6. SnapRef（顔の固定）
 
@@ -179,6 +190,7 @@ masterpiece, best quality, score_7, <rating>, anime illustration, clean lineart,
 生成のたびに次を返す。
 
 - 使ったプロンプト全文
+- タグ欄の語がすべて `tags.md` にあったか（文章に移した語があればそれも）
 - シード、サイズ、ステップ数、SnapRefの設定、使ったオプション
 - 指示と違って出た点（あれば）と、次に試す修正案を1つ
 - 検品で気づいた点
