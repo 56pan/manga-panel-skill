@@ -11,6 +11,7 @@ manga-panel-skill/
     └── manga-panel/
         ├── SKILL.md        … 手順書（エージェントが読む）
         ├── tags.md         … タグ欄に書いてよい語の一覧
+        ├── character-sheet.md … キャラシート（参照画像）の作り方
         └── characters.md   … 作品設定とキャラ設定（自分で書き換える）
 ```
 
